@@ -1,6 +1,6 @@
 import { Feather } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import {
   FlatList,
   StyleSheet,
@@ -10,8 +10,15 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Product from "../components/Product";
+import { BagContext } from "../contexts/BagContext";
 
 export default function HomePage() {
+  const context = useContext(BagContext);
+  if (!context) {
+    throw new Error("BagContext must be used within a BagProvider");
+  }
+  const { bagItems, addToBag } = context;
+
   function goToBag() {
     router.push("/bag");
   }
@@ -69,6 +76,10 @@ export default function HomePage() {
     },
   ]);
 
+  function handleAddToBag(product: any) {
+    addToBag(product);
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.bagContent}>
@@ -76,7 +87,7 @@ export default function HomePage() {
 
         <TouchableOpacity onPress={goToBag}>
           <View style={styles.bagIcon}>
-            <Text style={styles.bagIconQuantity}>99</Text>
+            <Text style={styles.bagIconQuantity}>{bagItems?.length}</Text>
           </View>
           <Feather name="shopping-bag" size={32} color="#333" />
         </TouchableOpacity>
@@ -86,7 +97,9 @@ export default function HomePage() {
         style={styles.productList}
         data={products}
         keyExtractor={(item) => String(item.id)}
-        renderItem={({ item }) => <Product data={item} />}
+        renderItem={({ item }) => (
+          <Product data={item} addToBag={() => handleAddToBag(item)} />
+        )}
       />
     </SafeAreaView>
   );

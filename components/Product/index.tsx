@@ -1,6 +1,12 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-export default function Product({ data }: { data: any }) {
+export default function Product({
+  data,
+  addToBag,
+}: {
+  data: any;
+  addToBag: () => void;
+}) {
   return (
     <View style={styles.container}>
       <View>
@@ -13,7 +19,9 @@ export default function Product({ data }: { data: any }) {
         </Text>
       </View>
       <TouchableOpacity>
-        <Text style={styles.buttonAdd}>+</Text>
+        <Text style={styles.buttonAdd} onPress={addToBag}>
+          +
+        </Text>
       </TouchableOpacity>
     </View>
   );
