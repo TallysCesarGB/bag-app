@@ -83,7 +83,7 @@ export default function HomePage() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.bagContent}>
-        <Text style={styles.textTitle}>Lista de Produtos</Text>
+        <Text style={styles.textTitle}>Products List</Text>
 
         <TouchableOpacity onPress={goToBag}>
           <View style={styles.bagIcon}>
