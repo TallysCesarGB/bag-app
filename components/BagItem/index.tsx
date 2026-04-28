@@ -27,12 +27,21 @@ export default function Items({ data, addToBag, removeFromBag }: BagItemProps) {
         <Text style={styles.itemName} numberOfLines={1} ellipsizeMode="tail">
           {data.name}
         </Text>
-        <Text style={styles.itemPrice}>
-          {data.price.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL",
-          })}
-        </Text>
+        <View style={styles.itemPriceContainer}>
+          <Text style={styles.itemPrice}>
+            {data.price.toLocaleString("pt-BR", {
+              style: "currency",
+              currency: "BRL",
+            })}{" "}
+            un |
+          </Text>
+          <Text style={styles.itemPrice}>
+            {(data.price * amount).toLocaleString("pt-BR", {
+              style: "currency",
+              currency: "BRL",
+            })}
+          </Text>
+        </View>
       </View>
 
       <View style={styles.quantityContainer}>
@@ -70,6 +79,12 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
     flexWrap: "wrap",
+  },
+  itemPriceContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 4,
+    gap: 4,
   },
   itemPrice: {
     fontSize: 16,
